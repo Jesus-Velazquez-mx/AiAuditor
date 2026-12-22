@@ -1,0 +1,18 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from aiauditor.connection.connection import get_db
+from aiauditor.repositories.responsableRepository import obtener_responsables
+from aiauditor.schemas.responsableSchema import ResponsableResponse
+
+# Definir las rutas
+router = APIRouter(
+    prefix="/responsables",
+    tags=["Responsables"], # Los tags agrupan endpoins en swagger
+)
+
+# Usar 'def' normal (no 'async def') porque SQLAlchemy y psycopg aquí son síncronos
+@router.get("", response_model=list[ResponsableResponse])
+# El depends llama a get_db, guarda la sesion y despues ejecuta el endpoint
+def listar_responsables(session: Session = Depends(get_db)):
+    return obtener_responsables(session)
