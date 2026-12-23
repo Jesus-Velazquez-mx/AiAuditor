@@ -1,10 +1,10 @@
 from fastapi import FastAPI
 
-from aiauditor.controllers.responsableController import router as responsables_router
+from aiauditor.router.router import api_router
 
 app = FastAPI(title="AiAuditor API")
 
-app.include_router(responsables_router)
+app.include_router(api_router)
 
 
 @app.get("/")

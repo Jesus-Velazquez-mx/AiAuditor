@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column # Para mapear las tablas en el 
 from aiauditor.connection.connection import Base
 
 
-# La clase Responsable hereda de Base para que se convierta en una tabla
+# La clase hereda de Base para que se convierta en una tabla
 # Le dice que la clase mepa una tabla de PostgreSQL
 class Responsable(Base):
     # Nombre de la tabla
