@@ -18,7 +18,7 @@ class OllamaClient:
         self,
         base_url: str = settings.ollama_base_url,
         model: str = settings.ollama_model,
-        timeout: float = 120.0,
+        timeout: float = 300.0,
     ) -> None:
         if not base_url or not model:
             raise ValueError("Faltan OLLAMA_BASE_URL o OLLAMA_MODEL en la configuración.")

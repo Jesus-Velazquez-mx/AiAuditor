@@ -18,10 +18,10 @@ CREATE TABLE juntas (
 CREATE TABLE compromisos (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     junta_id UUID NOT NULL,
-    responsable_id UUID NOT NULL,
+    responsable_id UUID,
     descripcion TEXT NOT NULL,
-    fecha_limite DATE NOT NULL,
-    indicador TEXT NOT NULL,
+    fecha_limite DATE,
+    indicador TEXT,
     cita_textual TEXT NOT NULL,
     CONSTRAINT uq_compromisos_id_junta UNIQUE (id, junta_id),
     CONSTRAINT fk_compromisos_junta

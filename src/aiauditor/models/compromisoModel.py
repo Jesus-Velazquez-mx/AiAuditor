@@ -22,14 +22,14 @@ class Compromiso(Base):
         ForeignKey("juntas.id", ondelete="CASCADE"),
         nullable=False,
     )
-    responsable_id: Mapped[uuid.UUID] = mapped_column(
+    responsable_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid,
         ForeignKey("responsables.id", ondelete="RESTRICT"),
-        nullable=False,
+        nullable=True,
     )
     # Mapped[str] es el tipo de dato en Python. | None es que puede ser null.
     # mapped_column es el tipo de dato en SQL
     descripcion: Mapped[str] = mapped_column(Text, nullable=False)
-    fecha_limite: Mapped[date] = mapped_column(Date, nullable=False)
-    indicador: Mapped[str] = mapped_column(Text, nullable=False)
+    fecha_limite: Mapped[date | None] = mapped_column(Date, nullable=True)
+    indicador: Mapped[str | None] = mapped_column(Text, nullable=True)
     cita_textual: Mapped[str] = mapped_column(Text, nullable=False)

@@ -10,8 +10,8 @@ class compromisoResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     junta_id: uuid.UUID
-    responsable_id: uuid.UUID
+    responsable_id: uuid.UUID | None = None
     descripcion: str
-    fecha_limite: date
-    indicador: str
+    fecha_limite: date | None = None
+    indicador: str | None = None
     cita_textual: str
