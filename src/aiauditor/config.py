@@ -18,12 +18,13 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # Variables que se buscan en el .env (No importan las mayúsculas). Todas son obligatorias
+    # Variables que se buscan en el .env (No importan las mayúsculas).
     database_url: str
 
     # El = es el valor por defecto
-    ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "gemma4:e4b"
+    llm_base_url: str
+    llm_model: str = "gemma4:e4b"
+    llm_chat_path: str = "api/chat"
 
 
 # Instanciamos un objeto settings

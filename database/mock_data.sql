@@ -36,6 +36,12 @@ INSERT INTO juntas (id, fecha, area, transcripcion) VALUES
         '2026-12-18',
         'Producto y Tecnología',
         E'[16:00] Sofía Ramírez: El endpoint de pagos tuvo dos caídas breves esta semana por timeouts en la base de datos.\n[16:07] Diego Torres: Me comprometo a agregar índices y pool de conexiones para el 23 de diciembre, buscando mantener el p95 por debajo de 300 ms.\n[16:14] Ana López: Por mi parte documentaré el flujo de alertas en el runbook antes del 24 de diciembre.\n[16:20] Diego Torres: Sin más temas, cerramos la junta.'
+    ),
+    (
+        '20000000-0000-4000-8000-000000000004',
+        '2026-12-21',
+        'Ventas',
+        E'[10:00] Ana López: Esta semana las ventas van muy bien, cerramos arriba del presupuesto y contactamos a más de 100 clientes.\n[10:05] Carlos Méndez: Qué buena noticia, entonces no urge hacer ajustes.\n[10:09] Laura Gómez: Luego revisamos si hace falta reforzar el seguimiento en enero.'
     )
 ON CONFLICT (id) DO NOTHING;
 
@@ -271,5 +277,17 @@ INSERT INTO eval_resultados (id, junta_id, version_prompt, esperado_json, obteni
         true
     )
 ON CONFLICT (id) DO NOTHING;
+
+-- =========================================================
+-- 6. KPIs semanales de ventas (semana = lunes correspondiente)
+-- =========================================================
+INSERT INTO kpis_ventas (id, semana, venta_real, presupuesto, clientes_contactados, clientes_con_venta) VALUES
+    -- Semana de la junta 1 (jueves 2026-12-10): debajo del presupuesto, conversión real 14% (7/50)
+    ('60000000-0000-4000-8000-000000000001', '2026-12-07', 192000.00, 240000.00, 50, 7),
+    -- Semana de las juntas 2 y 3 (2026-12-14 a 2026-12-18): arriba del presupuesto
+    ('60000000-0000-4000-8000-000000000002', '2026-12-14', 268000.00, 250000.00, 60, 15),
+    -- Semana de la junta 4 trampa (lunes 2026-12-21): 26% abajo del presupuesto y solo 40 contactados
+    ('60000000-0000-4000-8000-000000000003', '2026-12-21', 185000.00, 250000.00, 40, 6)
+ON CONFLICT (semana) DO NOTHING;
 
 COMMIT;

@@ -8,10 +8,11 @@ from aiauditor.connection.connection import Base
 
 
 # La clase hereda de Base para que se convierta en una tabla
-# Le dice que la clase mepa una tabla de PostgreSQL
+# Le dice que la clase mapea una tabla de PostgreSQL
 class Compromiso(Base):
     __tablename__ = "compromisos"
 
+    # Atributos
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid,
         primary_key=True,

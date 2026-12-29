@@ -2,15 +2,19 @@ import uuid
 
 from sqlalchemy.orm import Session
 
+from aiauditor.llm.auditorKpiAgent import auditar_kpis
+from aiauditor.llm.extractorAgent import extraer_compromisos
 from aiauditor.llm.ollamaClient import OllamaClient
 from aiauditor.models.auditoriaModel import Auditoria
 from aiauditor.models.compromisoModel import Compromiso
+from aiauditor.models.kpiModel import Kpi
 from aiauditor.repositories.auditoriaRepository import (
     crear_auditoria,
     obtener_auditorias,
 )
 from aiauditor.repositories.compromisoRepository import crear_compromiso
 from aiauditor.repositories.juntaRepository import obtener_junta_por_id
+from aiauditor.repositories.kpiRepository import obtener_kpi_por_fecha
 from aiauditor.repositories.responsableRepository import obtener_responsables
 from aiauditor.services.validaciones import (
     cita_existe_en_transcripcion,
@@ -19,29 +23,56 @@ from aiauditor.services.validaciones import (
 )
 
 
+# Precalcula diferencias y porcentajes en Python para no depender de la aritmética del LLM
+def _formatear_kpis_para_prompt(kpi: Kpi) -> str:
+    diferencia = kpi.venta_real - kpi.presupuesto
+    cumplimiento_pct = (
+        round(float(kpi.venta_real / kpi.presupuesto * 100), 1)
+        if kpi.presupuesto > 0
+        else 0.0
+    )
+    tasa_conversion_pct = (
+        round(kpi.clientes_con_venta / kpi.clientes_contactados * 100, 1)
+        if kpi.clientes_contactados > 0
+        else 0.0
+    )
+    return (
+        f"semana: {kpi.semana.isoformat()}\n"
+        f"venta_real: {kpi.venta_real}\n"
+        f"presupuesto: {kpi.presupuesto}\n"
+        f"diferencia_vs_presupuesto: {diferencia}\n"
+        f"cumplimiento_presupuesto_pct: {cumplimiento_pct}%\n"
+        f"clientes_contactados: {kpi.clientes_contactados}\n"
+        f"clientes_con_venta: {kpi.clientes_con_venta}\n"
+        f"tasa_conversion_pct: {tasa_conversion_pct}%"
+    )
+
+
 # Lista todas las auditorías registradas
 def listar_auditorias_service(session: Session) -> list[Auditoria]:
     return obtener_auditorias(session)
 
 
 # Orquesta el flujo completo: leer junta -> extraer con Ollama -> guardar compromisos -> evaluar reglas -> guardar auditorías
+# ESTO ES EL CORE DEL PROYECTO
 def auditar_junta_service(
     session: Session,
     junta_id: uuid.UUID,
 ) -> dict[str, object] | None:
-    # 1. Buscar la junta en BD
+    # Buscar la junta en BD
     junta = obtener_junta_por_id(session, junta_id)
     if junta is None:
         return None
 
-    # 2. Cargar catálogo de responsables y armar mapa nombre (normalizado) -> id
+    # Cargar catálogo de responsables y armar mapa nombre (normalizado) -> id
     responsables = obtener_responsables(session)
     nombres_responsables = [r.nombre for r in responsables]
     mapa_responsables = {r.nombre.strip().casefold(): r.id for r in responsables}
 
-    # 3. Agente 1: extraer compromisos de la transcripción con Ollama
-    client = OllamaClient()
-    extraccion = client.extraer_compromisos(
+    # Agente 1: Extraer compromisos de la transcripción con Ollama
+    client = OllamaClient() # Instancia del cliente que mandará los mensajes al llm
+    extraccion = extraer_compromisos(
+        client=client,
         fecha_junta=junta.fecha,
         area=junta.area,
         transcripcion=junta.transcripcion,
@@ -51,26 +82,21 @@ def auditar_junta_service(
     compromisos_guardados: list[Compromiso] = []
     auditorias_guardadas: list[Auditoria] = []
 
-    # 4. Si no se extrajo ningún compromiso, registrar una auditoría a nivel junta
+    # Si no se extrajo ningún compromiso, registrar una auditoría a nivel junta
     if not extraccion.compromisos:
-        auditoria = crear_auditoria(
-            session=session,
-            junta_id=junta.id,
-            compromiso_id=None,
-            regla_evaluada="compromisos_detectados",
-            cumple=False,
-            observacion="No se detectaron compromisos explícitos en la transcripción.",
-            alerta_kpi=None,
+        auditorias_guardadas.append(
+            crear_auditoria(
+                session=session,
+                junta_id=junta.id,
+                compromiso_id=None,
+                regla_evaluada="compromisos_detectados",
+                cumple=False,
+                observacion="No se detectaron compromisos explícitos en la transcripción.",
+                alerta_kpi=None,
+            )
         )
-        auditorias_guardadas.append(auditoria)
-        session.commit()
-        return {
-            "junta_id": junta.id,
-            "compromisos": compromisos_guardados,
-            "auditorias": auditorias_guardadas,
-        }
 
-    # 5. Guardar cada compromiso y evaluar las reglas deterministas (Agente 2 fase 1)
+    # Guardar cada compromiso y evaluar las reglas deterministas (Agente 2)
     for item in extraccion.compromisos:
         # Resolver responsable_nombre -> responsable_id (None si no existe o no coincide)
         nombre_norm = item.responsable_nombre.strip().casefold() if item.responsable_nombre else None
@@ -87,7 +113,7 @@ def auditar_junta_service(
         )
         compromisos_guardados.append(compromiso)
 
-        # Regla 1: cita textual literal en la transcripción
+        # Regla 1: Cita textual literal en la transcripción
         cita_ok = cita_existe_en_transcripcion(item.cita_textual, junta.transcripcion)
         auditorias_guardadas.append(
             crear_auditoria(
@@ -101,7 +127,7 @@ def auditar_junta_service(
             )
         )
 
-        # Regla 2: responsable asignado y presente en el catálogo
+        # Regla 2: Responsable asignado y presente en el catálogo
         resp_ok = responsable_id is not None
         if resp_ok:
             obs_resp = None
@@ -121,7 +147,7 @@ def auditar_junta_service(
             )
         )
 
-        # Regla 3: fecha límite presente y no anterior a la fecha de la junta
+        # Regla 3: Fecha límite presente y no anterior a la fecha de la junta
         fecha_mala = fecha_limite_invalida(item.fecha_limite, junta.fecha)
         if not fecha_mala:
             obs_fecha = None
@@ -141,7 +167,7 @@ def auditar_junta_service(
             )
         )
 
-        # Regla 4: indicador/KPI medible definido
+        # Regla 4: Indicador/KPI medible definido
         sin_kpi = falta_indicador(item.indicador)
         auditorias_guardadas.append(
             crear_auditoria(
@@ -155,7 +181,31 @@ def auditar_junta_service(
             )
         )
 
-    # 6. Confirmar todos los INSERTs en una sola transacción
+    # Agente 2 (híbrido SQL + LLM): Auditar coherencia de KPIs en juntas de Ventas
+    if junta.area.strip().casefold() == "ventas":
+        kpi = obtener_kpi_por_fecha(session, junta.fecha)
+        if kpi is not None:
+            resumen_kpis = _formatear_kpis_para_prompt(kpi)
+            evaluacion_kpi = auditar_kpis(
+                client=client,
+                fecha_junta=junta.fecha,
+                transcripcion=junta.transcripcion,
+                resumen_kpis=resumen_kpis,
+            )
+            for hallazgo in evaluacion_kpi.hallazgos:
+                auditorias_guardadas.append(
+                    crear_auditoria(
+                        session=session,
+                        junta_id=junta.id,
+                        compromiso_id=None,
+                        regla_evaluada=hallazgo.regla_evaluada,
+                        cumple=hallazgo.cumple,
+                        observacion=hallazgo.observacion,
+                        alerta_kpi=hallazgo.alerta_kpi,
+                    )
+                )
+
+    # Confirmar todos los INSERTs en una sola transacción
     session.commit()
     return {
         "junta_id": junta.id,

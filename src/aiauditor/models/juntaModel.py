@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from aiauditor.connection.connection import Base
 
 # La clase hereda de Base para que se convierta en una tabla
-# Le dice que la clase mepa una tabla de PostgreSQL
+# Le dice que la clase mapea una tabla de PostgreSQL
 class Junta(Base):
     __tablename__ = "juntas"
     
