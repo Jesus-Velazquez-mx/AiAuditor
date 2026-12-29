@@ -45,6 +45,16 @@ CREATE TABLE auditorias (
         REFERENCES compromisos(id, junta_id) ON DELETE CASCADE
 );
 
+CREATE TABLE kpis_ventas (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    semana DATE NOT NULL UNIQUE,
+    venta_real NUMERIC(14,2) NOT NULL,
+    presupuesto NUMERIC(14,2) NOT NULL,
+    clientes_contactados INT NOT NULL,
+    clientes_con_venta INT NOT NULL
+);
+
+
 CREATE TABLE eval_resultados (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     junta_id UUID NOT NULL,

@@ -6,6 +6,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 from aiauditor.connection.connection import Base
 
 
+
+# La clase hereda de Base para que se convierta en una tabla
+# Le dice que la clase mapea una tabla de PostgreSQL
 class Auditoria(Base):
     __tablename__ = "auditorias"
 
@@ -24,6 +27,8 @@ class Auditoria(Base):
         ForeignKey("compromisos.id", ondelete="CASCADE"),
         nullable=True,
     )
+    # Mapped[str] es el tipo de dato en Python. | None es que puede ser null.
+    # mapped_column es el tipo de dato en SQL
     regla_evaluada: Mapped[str] = mapped_column(Text, nullable=False)
     cumple: Mapped[bool] = mapped_column(
         Boolean,

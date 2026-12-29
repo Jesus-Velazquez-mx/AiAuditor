@@ -1,7 +1,6 @@
-import uuid
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
 # Para recibir y validar lo que extrae Ollama (sin UUIDs y permitiendo null)
 class compromisoExtraido(BaseModel):
