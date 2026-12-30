@@ -17,6 +17,9 @@ dependencies = [
 
 [project.scripts]
 server = "aiauditor.main:run_server"
+eval_extract = "aiauditor.main:run_test_matrix_extract"
+eval_audit = "aiauditor.main:run_test_matrix_audit"
+
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]

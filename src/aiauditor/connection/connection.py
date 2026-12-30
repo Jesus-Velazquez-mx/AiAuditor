@@ -5,7 +5,7 @@ from collections.abc import Generator
 
 # engine es el objeto que crea la pool de conexiones. Necesita el URL del host
 DB_URL = settings.database_url
-engine = create_engine(DB_URL, echo=True)
+engine = create_engine(DB_URL, echo=False) # echo=False evita logs de sql
 
 # Cuando se hace una petición, SessionLocal pide una conexión al pool definido por engine,
 # agrupa todo en una transacción(commit, rollback) y al final devuelve la conexión al pool.

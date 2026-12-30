@@ -14,5 +14,27 @@ def health_check():
 
 def run_server() -> None:
     import uvicorn
-
     uvicorn.run("aiauditor.main:app", host="127.0.0.1", port=8000, reload=True)
+
+
+def run_test_matrix_extract() -> None:
+    import subprocess
+    import sys
+    from aiauditor.config import BASE_DIR
+
+    # raise se asegra que el uv run salga despues de la ejecucion. Como process.exit(codigo)
+    raise SystemExit(
+        subprocess.call([sys.executable, str(BASE_DIR / "evals" / "evaluar_extraccion.py")])
+    )
+
+def run_test_matrix_audit() -> None:
+    import subprocess
+    import sys
+    from aiauditor.config import BASE_DIR
+
+    # raise se asegra que el uv run salga despues de la ejecucion. Como process.exit(codigo)
+    raise SystemExit(
+        subprocess.call([sys.executable, str(BASE_DIR / "evals" / "evaluar_auditoria.py")])
+    )
+
+# uv sync es como un npm install

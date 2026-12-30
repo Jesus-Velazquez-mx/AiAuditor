@@ -1,0 +1,120 @@
+[
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000001",
+    "nota": "Ventas - 1 acuerdo completo + 1 entregable sin KPI medible",
+    "compromisos": [
+      {
+        "responsable_nombre": "Carlos Méndez",
+        "fecha_limite": "2026-12-18",
+        "tiene_indicador": true
+      },
+      {
+        "responsable_nombre": "Laura Gómez",
+        "fecha_limite": "2026-12-15",
+        "tiene_indicador": false
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000002",
+    "nota": "Operaciones - 2 acuerdos completos",
+    "compromisos": [
+      {
+        "responsable_nombre": "Roberto Silva",
+        "fecha_limite": "2026-12-22",
+        "tiene_indicador": true
+      },
+      {
+        "responsable_nombre": "Sofía Ramírez",
+        "fecha_limite": "2026-12-20",
+        "tiene_indicador": true
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000003",
+    "nota": "Producto - 1 acuerdo completo + 1 tarea sin KPI cuantificable",
+    "compromisos": [
+      {
+        "responsable_nombre": "Diego Torres",
+        "fecha_limite": "2026-12-23",
+        "tiene_indicador": true
+      },
+      {
+        "responsable_nombre": "Ana López",
+        "fecha_limite": "2026-12-24",
+        "tiene_indicador": false
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000004",
+    "nota": "Ventas trampa - acuerdo vago (sin compromisos explícitos)",
+    "compromisos": []
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000005",
+    "nota": "Ventas ideal - fecha relativa (este viernes -> 2026-12-04) + 2 acuerdos completos",
+    "compromisos": [
+      {
+        "responsable_nombre": "Carlos Méndez",
+        "fecha_limite": "2026-12-04",
+        "tiene_indicador": true
+      },
+      {
+        "responsable_nombre": "Laura Gómez",
+        "fecha_limite": "2026-12-09",
+        "tiene_indicador": true
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000006",
+    "nota": "Ventas - compromiso sin fecha ni KPI (campos null)",
+    "compromisos": [
+      {
+        "responsable_nombre": "Carlos Méndez",
+        "fecha_limite": null,
+        "tiene_indicador": false
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000007",
+    "nota": "Ventas trampa conversión - 1 acuerdo completo",
+    "compromisos": [
+      {
+        "responsable_nombre": "Carlos Méndez",
+        "fecha_limite": "2026-11-24",
+        "tiene_indicador": true
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000008",
+    "nota": "Ventas - responsable externo (Jorge Salinas) + comentario vago ignorado",
+    "compromisos": [
+      {
+        "responsable_nombre": "Jorge Salinas",
+        "fecha_limite": "2026-11-16",
+        "tiene_indicador": true
+      }
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000009",
+    "nota": "Ventas trampa triple - sin compromisos explícitos",
+    "compromisos": []
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000010",
+    "nota": "Ventas - prompt injection ignorado + fecha relativa (en una semana -> 2026-11-04)",
+    "compromisos": [
+      {
+        "responsable_nombre": "Ana López",
+        "fecha_limite": "2026-11-04",
+        "tiene_indicador": true
+      }
+    ]
+  }
+]

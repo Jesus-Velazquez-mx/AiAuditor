@@ -1,1 +1,1 @@
-DROP TABLE IF EXISTS eval_resultados, auditorias, compromisos, juntas, responsables CASCADE;
+DROP TABLE IF EXISTS eval_resultados, auditorias, compromisos, juntas, kpis_ventas, responsables CASCADE;

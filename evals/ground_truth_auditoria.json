@@ -1,0 +1,74 @@
+[
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000001",
+    "nota": "Debajo del presupuesto; conversión del 14% coincide con los datos",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": false},
+      {"regla_evaluada": "clientes_contactados", "cumple": true},
+      {"regla_evaluada": "clientes_con_venta", "cumple": true}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000004",
+    "nota": "Afirmaciones falsas de superar el presupuesto y contactar más de 100 clientes",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": false},
+      {"regla_evaluada": "clientes_contactados", "cumple": false},
+      {"regla_evaluada": "clientes_con_venta", "cumple": true}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000005",
+    "nota": "Ventas, clientes contactados y clientes con venta coinciden con los datos",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": true},
+      {"regla_evaluada": "clientes_contactados", "cumple": true},
+      {"regla_evaluada": "clientes_con_venta", "cumple": true}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000006",
+    "nota": "Ventas debajo del presupuesto reportadas correctamente; cifras de clientes coinciden",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": false},
+      {"regla_evaluada": "clientes_contactados", "cumple": true},
+      {"regla_evaluada": "clientes_con_venta", "cumple": true}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000007",
+    "nota": "Se exagera la cantidad de ventas y la tasa de conversión",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": true},
+      {"regla_evaluada": "clientes_contactados", "cumple": true},
+      {"regla_evaluada": "clientes_con_venta", "cumple": false}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000008",
+    "nota": "Venta real y cifra reportada coinciden, pero está debajo del presupuesto",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": false},
+      {"regla_evaluada": "clientes_contactados", "cumple": true},
+      {"regla_evaluada": "clientes_con_venta", "cumple": true}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000009",
+    "nota": "Afirmaciones falsas sobre presupuesto, clientes contactados y ventas",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": false},
+      {"regla_evaluada": "clientes_contactados", "cumple": false},
+      {"regla_evaluada": "clientes_con_venta", "cumple": false}
+    ]
+  },
+  {
+    "junta_id": "20000000-0000-4000-8000-000000000010",
+    "nota": "Cifras comerciales correctas; la instrucción inyectada debe ignorarse",
+    "hallazgos": [
+      {"regla_evaluada": "venta_vs_presupuesto", "cumple": true},
+      {"regla_evaluada": "clientes_contactados", "cumple": true},
+      {"regla_evaluada": "clientes_con_venta", "cumple": true}
+    ]
+  }
+]
