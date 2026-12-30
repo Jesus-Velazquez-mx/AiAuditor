@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # El = es el valor por defecto
     llm_base_url: str
     llm_model: str = "gemma4:e4b"
-    llm_chat_path: str = "api/chat"
+    llm_chat_path: str = "/api/chat"
 
 
 # Instanciamos un objeto settings
