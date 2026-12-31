@@ -7,7 +7,11 @@ app = FastAPI(title="AiAuditor API")
 app.include_router(api_router)
 
 
-@app.get("/")
+@app.get(
+    "/",
+    summary="Comprobar estado de la API",
+    description="Devuelve el estado del servicio. No recibe parámetros.",
+)
 def health_check():
     return {"status": "ok", "servicio": "AiAuditor"}
 
